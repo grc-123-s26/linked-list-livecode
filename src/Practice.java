@@ -29,8 +29,11 @@ public class Practice {
 
 
 
-        int xCount = countX(coolNode);
-        System.out.println(xCount);
+        //int xCount = countX(coolNode);
+        //System.out.println(xCount);
+
+        ListNode newHead = removeAt(coolNode, 0);
+        printList(newHead);
     }   
 
     public static void printList(ListNode head){
@@ -58,6 +61,21 @@ public class Practice {
        return count;
 
     }
+    //Remove the node at removeIndex and return the head of the list
+    public static ListNode removeAt(ListNode head, int removeIndex){
+        if(removeIndex== 0){
+            return head.next;
+        }
+        ListNode current = head;
+
+        for( int i=0; i<removeIndex-1; i++){
+            current = current.next;
+        }
+        //removes 
+        current.next = current.next.next;
+        return head;
+    }
+
 }
 
 
