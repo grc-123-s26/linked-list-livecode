@@ -21,15 +21,20 @@ public class Practice {
         //System.out.println(extra.data);
 
         ListNode hello = new ListNode();
+        hello.data = 'x';
+        
 
 
         //System.out.println(myNode.next.data);
         //System.out.println(myNode.next.next.data);
 
-        printList(coolNode); //using the method to print in order
+        // printList(coolNode); //using the method to print in order
 
-        int xCount = countX(coolNode);
-        System.out.println(xCount);
+        // int xCount = countX(coolNode);
+        // System.out.println(xCount);
+
+        ListNode newHead = removeAt(coolNode, 2);
+        printList(newHead);
         
     }
 
@@ -56,6 +61,29 @@ public class Practice {
             current = current.next; //WATCH FOR THIS! IT'LL BREAK STUFF
         }
         return count;
+    }
+
+    //remove the node at removeIndex, and return the head of hte list
+    //ex:
+    // e -> t -> k -> y
+    // removeindex 2
+    // e -> t -> y 
+
+    public static ListNode removeAt(ListNode head, int removeIndex) {
+        if(removeIndex == 0) {
+            return head.next;
+        }
+
+        ListNode current = head;
+        for (int i = 0; i < removeIndex - 1; i++) { //gets us to 't'
+            current = current.next;                        
+        }
+
+        current.next = current.next.next;
+
+        return head;
+
+        
     }
 }
 
